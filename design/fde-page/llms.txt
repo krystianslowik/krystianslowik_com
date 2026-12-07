@@ -1,0 +1,15 @@
+# Krystian Słowik
+
+> Forward Deployed Engineer at n8n, based in Münster, Germany. Works with companies across EMEA on their automation in n8n.
+
+- Since 2026 at n8n: enterprise support, now forward deployed engineering.
+- Before that: product support for AI and LLM systems at Cognigy, part-time fullstack cloud engineering at jaraco GmbH, and second-level technical support at Trusted Shops.
+- Built two open-source n8n community nodes: Plain (34 actions on Plain's GraphQL API) and PDF Toolkit (PDF work that stays inside the instance).
+- Spoke at In The Loop 2026 in Berlin: "One Agent, Too Many Jobs", on rebuilding n8n's support assistant as a mixture of experts.
+
+## Links
+
+- [Website](https://krystianslowik.com/)
+- [GitHub](https://github.com/krystianslowik)
+- [LinkedIn](https://www.linkedin.com/in/krystianslowik)
+- [Email](mailto:hej@krystianslowik.com)
