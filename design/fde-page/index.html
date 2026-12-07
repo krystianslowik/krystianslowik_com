@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poltawski+Nowy:ital,wght@0,400..700;1,400..700&family=Instrument+Sans:wght@400..600&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ent');setTimeout(function(){document.documentElement.classList.add('ent-go')},2600)}</script>
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('ent')}setTimeout(function(){document.documentElement.classList.add('ent-go')},4000)</script>
 <style>
 /* VOICE  quiet, exact, personal: an engineer who reads signals for a living, named after a bird that makes them
    IDEA   one authored object: the first screen is a sonogram plate. It records itself on load, its strokes lean away from the
@@ -88,6 +88,8 @@ main>section:not(.hero2),main>.seam{position:relative;z-index:1}
 .mtext{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,72px);display:grid;gap:10px;justify-items:start;pointer-events:none}
 .mtext>*{max-width:36ch}
 .mname{font-size:clamp(48px,9vw,140px);font-weight:700;line-height:.9;letter-spacing:-.035em}
+/* the plain name stays hidden while the drawing gets ready; ent-go without mono-on means the drawing failed, and shows it */
+.js:not(.ent-go):not(.mono-on) .mname{opacity:0}
 .mono-on .mname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .role{font-size:clamp(21px,1.8vw,26px);line-height:1.3;letter-spacing:-.01em}
 .say{font:italic 16px/1.45 var(--serif);color:var(--mute)}

@@ -3,10 +3,14 @@
 // and body are injected verbatim: Astro would parse its braces, scope its CSS and
 // bundle its script. It owns its SEO tags and JSON-LD; the icons, manifest and og.png
 // they point to are in public/. Two changes to the head: Google Fonts is replaced by
-// self-hosted faces, and the feed and sitemap links are added. It does not use
+// self-hosted faces (the first screen's are preloaded), and the feed and sitemap links
+// are added. It does not use
 // Base.astro, whose global CSS, router and bird belong to the other pages.
 import "../styles/home-fonts.css";
 import source from "../../design/fde-page/index.html?raw";
+import serif from "@fontsource-variable/poltawski-nowy/files/poltawski-nowy-latin-wght-normal.woff2?url";
+import serifExt from "@fontsource-variable/poltawski-nowy/files/poltawski-nowy-latin-ext-wght-normal.woff2?url";
+import sans from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 import { site } from "@data/site";
 
 const part = (name: string) => {
@@ -21,6 +25,7 @@ const body = part("body");
 <html lang="en">
   <head>
     <Fragment set:html={head} />
+    {[serif, serifExt, sans].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <link rel="alternate" type="application/rss+xml" title={site.writing.feedTitle} href="/rss.xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
   </head>
