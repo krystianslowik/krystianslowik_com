@@ -69,9 +69,9 @@ export interface SiteContent {
 
 export const site: SiteContent = {
   meta: {
-    title: "Krystian Słowik | Forward Deployed Engineer",
+    title: "Krystian Słowik · Forward Deployed Engineer at n8n",
     description:
-      "Forward Deployed Engineer at n8n, based in Münster, Germany. I work with companies across EMEA while they build their automation on n8n.",
+      "Forward Deployed Engineer at n8n. I work with companies across EMEA on their automation, from one failing request to the piece that's missing.",
     url: "https://krystianslowik.com",
     ogImage: "/og.png",
   },

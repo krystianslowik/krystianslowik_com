@@ -13,7 +13,6 @@ export interface Props {
   image?: string;      // absolute URL
   imageAlt?: string;
   noindex?: boolean;
-  themeColor?: string;
   article?: { publishedTime?: string; modifiedTime?: string; tags?: string[] };
 }
 
@@ -21,21 +20,21 @@ const {
   title, description, canonical,
   type = "website",
   image = new URL(site.meta.ogImage, site.meta.url).href,
-  imageAlt = `${site.identity.name} | ${site.meta.title.split("|").pop()?.trim() ?? "engineer"}`,
+  imageAlt = "Krystian Słowik, Forward Deployed Engineer at n8n, with a portrait drawn in dots.",
   noindex = false,
-  themeColor = "#f2f0ea", // --color-bg oklch(0.955 0.008 92) in sRGB; matches the web manifest
   article,
 } = Astro.props;
 
 const robots = noindex
   ? "noindex, nofollow"
   : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+const THEME = "#f2f0ea"; // --color-bg oklch(0.955 0.008 92) in sRGB
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content={site.identity.name} />
 <meta name="robots" content={robots} />
-<meta name="theme-color" content={themeColor} />
+<meta name="theme-color" content={THEME} />
 {!noindex && <link rel="canonical" href={canonical} />}
 
 <!-- OpenGraph -->
