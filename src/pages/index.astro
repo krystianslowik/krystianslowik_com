@@ -1,55 +1,28 @@
 ---
-import Base from "../layouts/Base.astro";
-import SheetFrame from "@components/SheetFrame.astro";
-import Hero from "@components/Hero.astro";
-import Work from "@components/Work.astro";
-import Chat from "@components/Chat.astro";
-import Record from "@components/Record.astro";
-import Contact from "@components/Contact.astro";
-import Colophon from "@components/Colophon.astro";
-import { homeSchema } from "@lib/schema";
+// The homepage is one self-contained document, design/fde-page/index.html. Its head
+// and body are injected verbatim: Astro would parse its braces, scope its CSS and
+// bundle its script. It owns its SEO tags and JSON-LD; the icons, manifest and og.png
+// they point to are in public/. Two changes to the head: Google Fonts is replaced by
+// self-hosted faces, and the feed and sitemap links are added. It does not use
+// Base.astro, whose global CSS, router and bird belong to the other pages.
+import "../styles/home-fonts.css";
+import source from "../../design/fde-page/index.html?raw";
 import { site } from "@data/site";
+
+const part = (name: string) => {
+  const m = source.match(new RegExp(`<${name}>([\\s\\S]*)</${name}>`));
+  if (!m) throw new Error(`design/fde-page/index.html: ${name} not found`);
+  return m[1];
+};
+const head = part("head").replace(/<link\b[^>]*https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?/g, "");
+const body = part("body");
 ---
-<Base schema={homeSchema(site.meta.title)}>
-  <SheetFrame />
-  <main>
-    <Hero />
-    <Work />
-    <Chat />
-    <Record />
-    <Contact />
-  </main>
-  <Colophon />
-</Base>
-
-<script>
-  // Scroll reveals via IntersectionObserver — the CSS (html.reveal-armed) does
-  // the hiding; this just adds .revealed as elements enter. astro:page-load fires
-  // on first load AND after every ClientRouter swap.
-  function setup() {
-    if (!document.documentElement.classList.contains("reveal-armed")) return; // reduced motion / not armed
-    const els = [...document.querySelectorAll<HTMLElement>("[data-reveal]:not(.revealed)")];
-    if (!els.length) return;
-
-    const io = new IntersectionObserver(
-      (entries, obs) => {
-        // stagger elements that enter together (e.g. everything above the fold at load)
-        let i = 0;
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          const el = e.target as HTMLElement;
-          el.style.transitionDelay = `${Math.min(i++, 6) * 70}ms`;
-          el.classList.add("revealed");
-          obs.unobserve(el);
-        }
-      },
-      { rootMargin: "0px 0px -10% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-
-    // safety: reveal anything still hidden shortly after load
-    setTimeout(() => els.forEach((el) => el.classList.add("revealed")), 2000);
-  }
-
-  document.addEventListener("astro:page-load", setup);
-</script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <Fragment set:html={head} />
+    <link rel="alternate" type="application/rss+xml" title={site.writing.feedTitle} href="/rss.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+  </head>
+  <body set:html={body} />
+</html>

@@ -11,14 +11,13 @@ const ORIGIN = site.meta.url; // https://krystianslowik.com
 const abs = (path: string) => new URL(path, ORIGIN).href;
 const HOME = abs("/");
 const PERSON_ID = `${HOME}#person`;
-const WEBSITE_ID = `${HOME}#website`;
 
 const person = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: site.identity.name,
   url: HOME,
-  jobTitle: "Support & integrations engineer",
+  jobTitle: "Forward Deployed Engineer",
   worksFor: { "@type": "Organization", name: "n8n" },
   address: { "@type": "PostalAddress", addressLocality: "Münster", addressCountry: "DE" },
   email: `mailto:${site.contact.email}`,
@@ -28,16 +27,6 @@ const person = {
   ],
   sameAs: site.contact.socials.map((s) => s.href),
   image: abs(site.meta.ogImage),
-};
-
-const website = {
-  "@type": "WebSite",
-  "@id": WEBSITE_ID,
-  url: HOME,
-  name: site.identity.name,
-  description: site.meta.description,
-  inLanguage: "en",
-  publisher: { "@id": PERSON_ID },
 };
 
 const authorRef = { "@type": "Person" as const, name: site.identity.name, url: HOME };
@@ -56,24 +45,6 @@ function breadcrumb(trail: { name: string; item: string }[]) {
 
 type Graph = Record<string, unknown>;
 const doc = (graph: Graph[]) => ({ "@context": "https://schema.org", "@graph": graph });
-
-/** Home is a ProfilePage about the Person. */
-export function homeSchema(title: string) {
-  return doc([
-    website,
-    person,
-    {
-      "@type": "ProfilePage",
-      "@id": `${HOME}#webpage`,
-      url: HOME,
-      name: title,
-      isPartOf: { "@id": WEBSITE_ID },
-      about: { "@id": PERSON_ID },
-      mainEntity: { "@id": PERSON_ID },
-      inLanguage: "en",
-    },
-  ]);
-}
 
 export interface PostMeta {
   title: string;
