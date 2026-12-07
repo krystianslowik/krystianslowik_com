@@ -1104,6 +1104,8 @@ function fallback(){
 }
 function start(){
  const ok=glMount();
+ // the resize observer can run size() before the font and WebGL are ready; drop that geometry so it is redrawn and uploaded
+ MO.g=null;
  if(!ok){size();fallback();return;}
  size();MO.ready=true;document.documentElement.classList.add('mono-on');document.documentElement.classList.toggle('dive-on',!reduce.matches);
  MO.introAt=reduce.matches?-1e9:performance.now();setTimeout(()=>document.documentElement.classList.add('ent-go'),reduce.matches?0:520);
