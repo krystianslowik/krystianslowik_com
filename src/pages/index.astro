@@ -1,55 +1,42 @@
 ---
-import Base from "../layouts/Base.astro";
-import SheetFrame from "@components/SheetFrame.astro";
-import Hero from "@components/Hero.astro";
-import Work from "@components/Work.astro";
-import Chat from "@components/Chat.astro";
-import Record from "@components/Record.astro";
-import Contact from "@components/Contact.astro";
-import Colophon from "@components/Colophon.astro";
+// The homepage is one self-contained document, design/fde-page/index.html. It is
+// injected verbatim: Astro would parse its braces, scope its CSS and bundle its
+// script. Only the head is ours (SEO, icons, JSON-LD, self-hosted fonts). It does
+// not use Base.astro, whose global CSS, router and bird belong to the other pages.
+import "../styles/home-fonts.css";
+import source from "../../design/fde-page/index.html?raw";
+import SEO from "@components/SEO.astro";
 import { homeSchema } from "@lib/schema";
 import { site } from "@data/site";
+
+const part = (name: string, re: RegExp) => {
+  const m = source.match(re);
+  if (!m) throw new Error(`design/fde-page/index.html: ${name} not found`);
+  return m[1];
+};
+const head = part("head", /<head>([\s\S]*?)<\/head>/);
+const body = part("body", /<body>([\s\S]*)<\/body>/);
+const boot = head.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+const css = head.match(/<style>([\s\S]*?)<\/style>/)?.[1];
+if (!boot || !css) throw new Error("design/fde-page/index.html: head script or style not found");
+
+const canonical = new URL("/", site.meta.url).href;
+const jsonld = JSON.stringify(homeSchema(site.meta.title)).replace(/</g, "\\u003c");
 ---
-<Base schema={homeSchema(site.meta.title)}>
-  <SheetFrame />
-  <main>
-    <Hero />
-    <Work />
-    <Chat />
-    <Record />
-    <Contact />
-  </main>
-  <Colophon />
-</Base>
-
-<script>
-  // Scroll reveals via IntersectionObserver — the CSS (html.reveal-armed) does
-  // the hiding; this just adds .revealed as elements enter. astro:page-load fires
-  // on first load AND after every ClientRouter swap.
-  function setup() {
-    if (!document.documentElement.classList.contains("reveal-armed")) return; // reduced motion / not armed
-    const els = [...document.querySelectorAll<HTMLElement>("[data-reveal]:not(.revealed)")];
-    if (!els.length) return;
-
-    const io = new IntersectionObserver(
-      (entries, obs) => {
-        // stagger elements that enter together (e.g. everything above the fold at load)
-        let i = 0;
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          const el = e.target as HTMLElement;
-          el.style.transitionDelay = `${Math.min(i++, 6) * 70}ms`;
-          el.classList.add("revealed");
-          obs.unobserve(el);
-        }
-      },
-      { rootMargin: "0px 0px -10% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-
-    // safety: reveal anything still hidden shortly after load
-    setTimeout(() => els.forEach((el) => el.classList.add("revealed")), 2000);
-  }
-
-  document.addEventListener("astro:page-load", setup);
-</script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={boot} />
+    <SEO title={site.meta.title} description={site.meta.description} canonical={canonical} themeColor="#ffffff" />
+    <Fragment set:html={head.match(/<link rel="icon"[^>]*>/)?.[0] ?? ""} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={site.writing.feedTitle} href="/rss.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <script is:inline type="application/ld+json" set:html={jsonld} />
+    <style is:inline set:html={css}></style>
+  </head>
+  <body set:html={body} />
+</html>

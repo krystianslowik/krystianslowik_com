@@ -69,16 +69,16 @@ export interface SiteContent {
 
 export const site: SiteContent = {
   meta: {
-    title: "Krystian Słowik | support & integrations engineer",
+    title: "Krystian Słowik | Forward Deployed Engineer",
     description:
-      "Enterprise support & integrations engineer at n8n. I debug Kubernetes deployments and AI pipelines at source. Ask the słowik.",
+      "Forward Deployed Engineer at n8n, based in Münster, Germany. I work with companies across EMEA while they build their automation on n8n.",
     url: "https://krystianslowik.com",
     ogImage: "/og.png",
   },
 
   identity: {
     name: "Krystian Słowik",
-    role: "I handle enterprise support and integrations at n8n. I fix failures the docs don't cover and write down what worked.",
+    role: "Forward Deployed Engineer for EMEA at n8n. Part consulting on what to build with n8n, part building the pieces that don't exist yet.",
     manifesto: "Root cause over vibes. I read the source when the docs lie.",
     about:
       "Krystian fixes systems nobody documented, then writes the play so they stay fixed. He builds internal tooling, MCP servers and automation; maintains a three-node bare-metal Kubernetes homelab; studies cybersecurity part-time; and speaks Polish, English and German.",
@@ -86,8 +86,7 @@ export const site: SiteContent = {
 
   nav: [
     { label: "work", href: "/#work" },
-    { label: "chat", href: "/#chat" },
-    { label: "writing", href: "/#writing" },
+    { label: "writing", href: "/writing/" },
     { label: "contact", href: "/#contact" },
   ],
 
@@ -199,7 +198,8 @@ export const site: SiteContent = {
     lead: "Revision history",
     meta: "newest revision first",
     items: [
-      { date: "2026-01", role: "Senior product support engineer, IC3 enterprise at n8n (remote)", head: true },
+      { date: "2026-12", role: "Forward Deployed Engineer, EMEA at n8n", head: true },
+      { date: "2026-01", role: "Senior product support engineer, IC3 enterprise at n8n (remote, to 2026-11)" },
       { date: "2025-01", role: "Senior product support engineer at Cognigy · AI/LLM/NLU SME on k8s (to 2025-12)" },
       { date: "2024-06", role: "Fullstack cloud engineer at jaraco GmbH (part-time, to 2026)" },
       { date: "2022-08", role: "2nd level technical support at Trusted Shops (to 2025-01)" },

@@ -18,7 +18,7 @@ const person = {
   "@id": PERSON_ID,
   name: site.identity.name,
   url: HOME,
-  jobTitle: "Support & integrations engineer",
+  jobTitle: "Forward Deployed Engineer",
   worksFor: { "@type": "Organization", name: "n8n" },
   address: { "@type": "PostalAddress", addressLocality: "Münster", addressCountry: "DE" },
   email: `mailto:${site.contact.email}`,

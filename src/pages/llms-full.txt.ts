@@ -52,7 +52,6 @@ export async function GET({ site: base }: APIContext) {
     "",
     `- Email: ${site.contact.email}`,
     ...site.contact.socials.map((s) => `- ${s.label}: ${s.href}`),
-    `- Ask the słowik: ${abs("/#chat")} (${site.slowik.footnote})`,
     "",
   ];
   return new Response(lines.join("\n"), TEXT);

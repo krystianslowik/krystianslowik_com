@@ -9,7 +9,9 @@ Two independently deployed apps live in one repo:
 - **Root (`src/`, `public/`)** — Astro 5 static site (Svelte 5 islands, Tailwind 4, MDX content). Built to `dist/` and deployed to Cloudflare Workers Static Assets (`wrangler.jsonc`). This is krystianslowik.com.
 - **`backend/`** — Express + TypeScript chat API ("chat-api"). Proxies the słowik chat to OpenAI, rate-limits, optionally logs to MySQL. Deployed to the k3s homelab via `backend/Dockerfile` + `backend/k8s/` manifests, reachable as `chat-api.krystianslowik.com`.
 
-`design/` is design-lab material (interactive HTML studies + the flight-sim harness) — reference, not part of the build. It predates the 2026-07 parrot→słowik rebrand and deliberately keeps its historical `parrot-*` file names (the decision record is `design/slowik-rebrand.md`). `docs/` holds plans and design records (`docs/plans/`) — prose only, not a build source. `dist/` is build output.
+The homepage is `design/fde-page/index.html`, injected verbatim by `src/pages/index.astro` (own head, self-hosted fonts from `src/styles/home-fonts.css`, no `Base.astro`); edit the copy there. The previous homepage sections and the słowik chat island are still in `src/components/` but no page renders them.
+
+The rest of `design/` is design-lab material (interactive HTML studies + the flight-sim harness) — reference, not part of the build. It predates the 2026-07 parrot→słowik rebrand and deliberately keeps its historical `parrot-*` file names (the decision record is `design/slowik-rebrand.md`). `docs/` holds plans and design records (`docs/plans/`) — prose only, not a build source. `dist/` is build output.
 
 ### SEO / discovery layer
 
